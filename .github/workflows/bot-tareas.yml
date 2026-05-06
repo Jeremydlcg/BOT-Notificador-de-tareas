@@ -2,10 +2,8 @@ name: Bot Notificador O&M
 
 on:
   schedule:
-    # Se ejecuta a las 12:00, 14:00, 16:00, 18:00, 20:00, 22:00, 00:00, 02:00 UTC
-    # Esto equivale a 8 AM - 10 PM en horario AST (República Dominicana)
     - cron: '0 12,14,16,18,20,22,0,2 * * *'
-  workflow_dispatch: # Te permite ejecutarlo manualmente con un botón en GitHub
+  workflow_dispatch:
 
 jobs:
   scrape-oym:
@@ -32,3 +30,11 @@ jobs:
         GMAIL_USER: ${{ secrets.GMAIL_USER }}
         GMAIL_APP_PWD: ${{ secrets.GMAIL_APP_PWD }}
       run: python scraper.py
+
+    # ¡NUEVO PASO! Guarda las imágenes para que podamos verlas
+    - name: Subir capturas de pantalla
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: debug-screenshots
+        path: "*.png"
